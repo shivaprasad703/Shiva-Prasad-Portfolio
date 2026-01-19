@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>shivaprasad | Full Stack Developer Portfolio</title>
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Load AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* Custom Theme Variables */
+        :root {
+            --color-primary-dark: #121212;
+            --color-secondary-dark: #1e1e1e;
+            --color-accent: #ff4d4d;
+            --color-text-light: #e0e0e0;
+            --color-text-muted: #a3a3a3;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-primary-dark);
+            color: var(--color-text-light);
+            cursor: none; /* Hide default cursor for custom one */
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        body::-webkit-scrollbar {
+            width: 8px;
+        }
+        body::-webkit-scrollbar-thumb {
+            background-color: var(--color-accent);
+            border-radius: 4px;
+        }
+        body::-webkit-scrollbar-track {
+            background-color: var(--color-secondary-dark);
+        }
+
+        /* Hero Background with Overlay */
+        .hero-bg {
+            background: linear-gradient(180deg, rgba(18, 18, 18, 0.7) 0%, rgba(18, 18, 18, 0.8) 50%, var(--color-primary-dark) 100%), 
+                        url('https://images.unsplash.com/photo-1517134191118-9d595e4c8c2b?q=80&w=1920&auto=format&fit=crop') center center / cover no-repeat;
+            background-attachment: fixed; /* Parallax effect */
+        }
+
+        /* Lucide Icon Fix */
+        .lucide {
+            stroke-width: 1.5;
+        }
+
+        /* Custom Cursor Styles */
+        .cursor-dot,
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--color-accent);
+        }
+
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--color-accent);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        /* Hover state for cursor */
+        body.hovering .cursor-outline {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(255, 77, 77, 0.1);
+            border-color: transparent;
+        }
+
+        /* Mobile specific adjustments */
+        @media (max-width: 768px) {
+            .cursor-dot, .cursor-outline {
+                display: none; /* Hide custom cursor on touch devices */
+            }
+            body {
+                cursor: auto;
+            }
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-primary': 'var(--color-primary-dark)',
+                        'dark-secondary': 'var(--color-secondary-dark)',
+                        'accent': 'var(--color-accent)',
+                        'text-light': 'var(--color-text-light)',
+                        'text-muted': 'var(--color-text-muted)',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Custom Cursor Elements -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <!-- Header & Navigation -->
+    <header class="fixed top-0 left-0 w-full bg-dark-primary/90 backdrop-blur-md z-50 shadow-lg border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2 interactable" data-aos="fade-down" data-aos-duration="800">
+                    <span class="text-accent">
+                        <i data-lucide="terminal" class="w-6 h-6"></i>
+                    </span>
+                    <span class="text-xl font-bold tracking-wider">shivaprasad<span class="text-accent">_DEV</span></span>
+                </div>
+
+                <!-- Primary Navigation (Desktop) -->
+                <nav class="hidden lg:flex space-x-8 text-sm font-semibold" data-aos="fade-down" data-aos-duration="800" data-aos-delay="100">
+                    <a href="#home" class="interactable hover:text-accent transition duration-300 relative group">
+                        HOME
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#about" class="interactable hover:text-accent transition duration-300 relative group">
+                        ABOUT
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#stack" class="interactable hover:text-accent transition duration-300 relative group">
+                        TECH STACK
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#portfolio" class="interactable hover:text-accent transition duration-300 relative group">
+                        PROJECTS
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#blog" class="interactable hover:text-accent transition duration-300 relative group">
+                        CERTIFICATIONS
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#contact" class="interactable hover:text-accent transition duration-300 relative group">
+                        CONTACT
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                </nav>
+
+                <!-- Contact Info -->
+                <div class="hidden md:flex items-center space-x-2 text-sm" data-aos="fade-down" data-aos-duration="800" data-aos-delay="200">
+                    <a href="https://github.com/shivaprasad703?tab=repositories" target="_blank" class="interactable flex items-center space-x-2 group p-2 hover:bg-white/5 rounded-full transition">
+                        <span class="text-accent group-hover:scale-110 transition-transform"><i data-lucide="github" class="w-5 h-5"></i></span>
+                    </a>
+                     <a href="tel:+917036404367" class="interactable flex items-center space-x-2 group">
+                        
+                        
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button (Hamburger) -->
+                <button id="mobile-menu-button" class="lg:hidden p-2 rounded-md hover:bg-dark-secondary transition duration-150 interactable">
+                    <i data-lucide="menu" id="menu-icon" class="w-6 h-6 text-text-light"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu Drawer -->
+            <nav id="mobile-menu" class="hidden lg:hidden flex-col pb-4 text-sm font-semibold border-t border-dark-secondary bg-dark-primary animate-fade-in-down">
+                <a href="#home" class="py-3 block hover:text-accent hover:pl-2 transition-all duration-300 border-b border-white/5" onclick="closeMenu()">HOME</a>
+                <a href="#about" class="py-3 block hover:text-accent hover:pl-2 transition-all duration-300 border-b border-white/5" onclick="closeMenu()">ABOUT</a>
+                <a href="#stack" class="py-3 block hover:text-accent hover:pl-2 transition-all duration-300 border-b border-white/5" onclick="closeMenu()">TECH STACK</a>
+                <a href="#portfolio" class="py-3 block hover:text-accent hover:pl-2 transition-all duration-300 border-b border-white/5" onclick="closeMenu()">PROJECTS</a>
+                <a href="#blog" class="py-3 block hover:text-accent hover:pl-2 transition-all duration-300 border-b border-white/5" onclick="closeMenu()">CERTIFICATIONS</a>
+                <a href="#contact" class="py-3 block hover:text-accent hover:pl-2 transition-all duration-300" onclick="closeMenu()">CONTACT</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section id="home" class="hero-bg h-screen flex items-center justify-center text-center relative overflow-hidden">
+            <!-- Decorative circle -->
+            <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-accent/10 rounded-full blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-red-600/10 rounded-full blur-3xl"></div>
+            
+            <div class="space-y-6 max-w-5xl px-4 z-10">
+                <div class="inline-flex items-center space-x-2 border border-accent/30 rounded-full px-4 py-1.5 bg-accent/10 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                    <span class="text-xs font-mono text-accent">OPEN TO WORK</span>
+                </div>
+                
+                <p class="text-lg font-medium text-text-muted tracking-[0.2em]" data-aos="fade-up" data-aos-delay="200">&lt;HELLO_WORLD /&gt;</p>
+                <h1 class="text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight" data-aos="zoom-in" data-aos-delay="400">
+                    <span class="text-white drop-shadow-lg block sm:inline">polapally</span>
+                    <span class="text-accent drop-shadow-lg block sm:inline">shivaprasad</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-text-light/90 leading-relaxed max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="600">
+                    A <span class="text-accent font-bold">A passionate Full Stack Developer with hands-on experience in building
+web applications using .
+</span>  <span class="bg-white/10 px-1 rounded">HTML, CSS, JavaScript, React, Python, and Django</span>, and interactive UI/UX.
+                </p>
+                <!-- Social Icons -->
+                <div class="flex justify-center space-x-6 pt-6" data-aos="fade-up" data-aos-delay="800">
+                    <a href="https://github.com/shivaprasad703" class="interactable p-3 bg-white/5 backdrop-blur-sm rounded-lg hover:bg-accent hover:text-dark-primary hover:-translate-y-1 transition-all duration-300">
+                        <i data-lucide="github" class="w-5 h-5"></i>
+                    </a>
+                    <a href="www.linkedin.com/in/polapally-shivaprasad" class="interactable p-3 bg-white/5 backdrop-blur-sm rounded-lg hover:bg-accent hover:text-dark-primary hover:-translate-y-1 transition-all duration-300">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    </a>
+                    <a href="https://x.com/shivaprasa63711" class="interactable p-3 bg-white/5 backdrop-blur-sm rounded-lg hover:bg-accent hover:text-dark-primary hover:-translate-y-1 transition-all duration-300">
+                        <i data-lucide="twitter" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="interactable p-3 bg-white/5 backdrop-blur-sm rounded-lg hover:bg-accent hover:text-dark-primary hover:-translate-y-1 transition-all duration-300">
+                        <i data-lucide="code-2" class="w-5 h-5"></i>
+                    </a>
+                </div>
+                <!-- Scroll Down Indicator -->
+                <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                    <i data-lucide="mouse-pointer-2" class="w-6 h-6 text-accent"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. About Me Section -->
+        <section id="about" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-accent font-semibold tracking-widest text-sm uppercase">ABOUT ME</span>
+                <h3 class="text-3xl md:text-4xl font-bold mt-2">The Developer Behind The Code</h3>
+                <div class="w-16 h-1 bg-accent mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-12 items-center">
+                <!-- Left: Photo -->
+                <div class="w-full lg:w-5/12 flex justify-center lg:justify-end" data-aos="fade-right" data-aos-duration="1000">
+                    <div class="relative group">
+                        <div class="absolute -inset-4 bg-accent/20 rounded-xl blur-lg group-hover:opacity-75 transition duration-500"></div>
+                        <!-- Changed image to be more developer-focused or professional headshot -->
+                        <img src="shivaprasad.jpg" 
+                             alt="Edward Davis Portrait" 
+                             class="relative rounded-xl shadow-2xl object-cover w-[350px] h-[450px] border border-white/10 transform transition duration-500 group-hover:scale-[1.02]"
+                        >
+                        <!-- Code snippet overlay decoration -->
+                        <div class="absolute -bottom-6 -right-6 bg-dark-secondary p-4 rounded-lg border border-accent/30 shadow-xl hidden sm:block">
+                            <pre class="text-xs text-accent font-mono">
+const shiva = {
+  role: "Full Stack Python Developer",
+  passions: ["Python", "Django", "HTML", "CSS", "JavaScript","SQL"],
+  interests: ["Web Development", "AI", "Learning"],
+  availableForWork: true
+};</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Bio -->
+                <div class="w-full lg:w-7/12 space-y-6" data-aos="fade-left" data-aos-duration="1000">
+                    <h4 class="text-3xl md:text-4xl font-bold">I build <span class="text-accent">Scalable Solutions</span></h4>
+                    <p class="text-xl font-medium text-text-muted">Full Stack Python Developer
+</p>
+                    <p class="text-text-muted leading-relaxed">
+                        I am a passionate Full Stack Python Developer with a background in B.Com (Computer Applications) and Master of Computer Applications (MCA). I enjoy building responsive web applications and working on backend development using Python and Django. I have internship experience in Machine Learning and Cyber Security and I am continuously improving my technical and problem-solving skills.
+
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 pt-4 text-text-light">
+                        <div class="flex items-center space-x-2">
+                            <i data-lucide="cpu" class="w-4 h-4 text-accent"></i>
+                            <span><strong>Experience:</strong> <span class="text-text-muted">Experience: Fresher / Entry-Level
+</span></span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-accent"></i>
+                            <span><strong>Location:</strong> <span class="text-text-muted">India</span></span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i data-lucide="mail" class="w-4 h-4 text-accent"></i>
+                            <span><strong>Email:</strong> <span class="text-accent interactable cursor-pointer">shivaprasad.polapelly@gmail.com</span></span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i data-lucide="globe" class="w-4 h-4 text-accent"></i>
+                            <span><strong>Website:</strong> <span class="text-text-muted">https://github.com/shivaprasad703</span></span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-accent"></i>
+                            <span><strong>Freelance:</strong> <span class="text-accent font-semibold">Available</span></span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 mt-6">
+                        <a href="shivaprasad_resume.pdf" class="interactable inline-flex items-center px-6 py-3 text-lg font-semibold text-dark-primary bg-accent rounded-lg shadow-lg transition duration-300 hover:bg-white hover:text-dark-primary transform hover:-translate-y-1">
+                            Download CV <i data-lucide="download" class="ml-2 w-5 h-5"></i>
+                        </a>
+                        <a href="#portfolio" class="interactable inline-flex items-center px-6 py-3 text-lg font-semibold text-white border border-white/20 rounded-lg shadow-lg transition duration-300 hover:border-accent hover:text-accent transform hover:-translate-y-1">
+                            View Work
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Services/Stack Section -->
+        <section id="services" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-dark-secondary/30">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-accent font-semibold tracking-widest text-sm uppercase">SERVICES</span>
+                <h3 class="text-3xl font-bold mt-2">Technical Expertise</h3>
+                <div class="w-16 h-1 bg-accent mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Cards -->
+                <div class="interactable p-8 bg-dark-secondary rounded-xl shadow-lg hover:shadow-accent/20 transition-all duration-300 group border border-transparent hover:border-accent/50 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="0">
+                    <div class="w-14 h-14 bg-dark-primary rounded-lg flex items-center justify-center mb-6 group-hover:bg-accent transition-colors duration-300">
+                        <i data-lucide="layout" class="w-8 h-8 text-accent group-hover:text-dark-primary transition-colors duration-300"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Frontend Development</h4>
+                    <p class="text-text-muted text-sm leading-relaxed">Building responsive and user-friendly web interfaces using HTML, CSS, JavaScript, and basic React. I focus on clean design, accessibility, and performance.
+</p>
+                </div>
+
+                <div class="interactable p-8 bg-dark-secondary rounded-xl shadow-lg hover:shadow-accent/20 transition-all duration-300 group border border-transparent hover:border-accent/50 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 bg-dark-primary rounded-lg flex items-center justify-center mb-6 group-hover:bg-accent transition-colors duration-300">
+                        <i data-lucide="server" class="w-8 h-8 text-accent group-hover:text-dark-primary transition-colors duration-300"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Backend Development  </h4>
+                    <p class="text-text-muted text-sm leading-relaxed">Developing backend applications using Python and Django. I work with REST APIs, authentication, and business logic to build reliable server-side systems.
+</p>
+                </div>
+                
+                <div class="interactable p-8 bg-dark-secondary rounded-xl shadow-lg hover:shadow-accent/20 transition-all duration-300 group border border-transparent hover:border-accent/50 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 bg-dark-primary rounded-lg flex items-center justify-center mb-6 group-hover:bg-accent transition-colors duration-300">
+                        <i data-lucide="database" class="w-8 h-8 text-accent group-hover:text-dark-primary transition-colors duration-300"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Database Management</h4>
+                    <p class="text-text-muted text-sm leading-relaxed">Designing and managing databases using MySQL and SQLite. I work with models, relationships, and queries to store and retrieve application data efficiently.
+</p>
+                </div>
+
+                <div class="interactable p-8 bg-dark-secondary rounded-xl shadow-lg hover:shadow-accent/20 transition-all duration-300 group border border-transparent hover:border-accent/50 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-14 h-14 bg-dark-primary rounded-lg flex items-center justify-center mb-6 group-hover:bg-accent transition-colors duration-300">
+                        <i data-lucide="cloud" class="w-8 h-8 text-accent group-hover:text-dark-primary transition-colors duration-300"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Basics of Cloud & Deployment</h4>
+                    <p class="text-text-muted text-sm leading-relaxed">Basic knowledge of deploying web applications and understanding cloud concepts. Familiar with Git, GitHub, and basic hosting platforms.
+</p>
+                </div>
+
+                <div class="interactable p-8 bg-dark-secondary rounded-xl shadow-lg hover:shadow-accent/20 transition-all duration-300 group border border-transparent hover:border-accent/50 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-14 h-14 bg-dark-primary rounded-lg flex items-center justify-center mb-6 group-hover:bg-accent transition-colors duration-300">
+                        <i data-lucide="smartphone" class="w-8 h-8 text-accent group-hover:text-dark-primary transition-colors duration-300"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Web Applications</h4>
+                    <p class="text-text-muted text-sm leading-relaxed">Building full-stack web applications using Django, HTML, CSS, and JavaScript. Focused on functionality, responsiveness, and real-world use cases.
+</p>
+                </div>
+
+                <div class="interactable p-8 bg-dark-secondary rounded-xl shadow-lg hover:shadow-accent/20 transition-all duration-300 group border border-transparent hover:border-accent/50 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-14 h-14 bg-dark-primary rounded-lg flex items-center justify-center mb-6 group-hover:bg-accent transition-colors duration-300">
+                        <i data-lucide="shield-check" class="w-8 h-8 text-accent group-hover:text-dark-primary transition-colors duration-300"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Security Fundamentals</h4>
+                    <p class="text-text-muted text-sm leading-relaxed">Basic understanding of application security concepts including authentication, authorization, and data protection, gained through Cyber Security internship experience.
+</p>
+                </div>
+    <div class="interactable p-8 bg-dark-secondary rounded-xl shadow-lg hover:shadow-accent/20 transition-all duration-300 group border border-transparent hover:border-accent/50 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-14 h-14 bg-dark-primary rounded-lg flex items-center justify-center mb-6 group-hover:bg-accent transition-colors duration-300">
+                        <i data-lucide="shield-check" class="w-8 h-8 text-accent group-hover:text-dark-primary transition-colors duration-300"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Machine Learning Basics</h4>
+                    <p class="text-text-muted text-sm leading-relaxed">Worked on basic Machine Learning concepts such as data preprocessing, model training, and evaluation during my internship. Familiar with Python libraries like NumPy, Pandas, and Scikit-learn.
+
+</p>
+                </div>
+        <div class="interactable p-8 bg-dark-secondary rounded-xl shadow-lg hover:shadow-accent/20 transition-all duration-300 group border border-transparent hover:border-accent/50 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-14 h-14 bg-dark-primary rounded-lg flex items-center justify-center mb-6 group-hover:bg-accent transition-colors duration-300">
+                        <i data-lucide="shield-check" class="w-8 h-8 text-accent group-hover:text-dark-primary transition-colors duration-300"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Cyber Security Fundamentals</h4>
+                    <p class="text-text-muted text-sm leading-relaxed">Gained hands-on exposure to cyber security fundamentals including threat awareness, basic security practices, and system protection during my internship.
+
+</p>
+                </div>
+    <div class="interactable p-8 bg-dark-secondary rounded-xl shadow-lg hover:shadow-accent/20 transition-all duration-300 group border border-transparent hover:border-accent/50 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-14 h-14 bg-dark-primary rounded-lg flex items-center justify-center mb-6 group-hover:bg-accent transition-colors duration-300">
+                        <i data-lucide="shield-check" class="w-8 h-8 text-accent group-hover:text-dark-primary transition-colors duration-300"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Version Control (Git)</h4>
+                    <p class="text-text-muted text-sm leading-relaxed">Using Git and GitHub for version control, project collaboration, and source code management.
+
+</p>
+                </div>
+
+
+        <div class="interactable p-8 bg-dark-secondary rounded-xl shadow-lg hover:shadow-accent/20 transition-all duration-300 group border border-transparent hover:border-accent/50 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-14 h-14 bg-dark-primary rounded-lg flex items-center justify-center mb-6 group-hover:bg-accent transition-colors duration-300">
+                        <i data-lucide="shield-check" class="w-8 h-8 text-accent group-hover:text-dark-primary transition-colors duration-300"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Problem Solving</h4>
+                    <p class="text-text-muted text-sm leading-relaxed">Strong problem-solving skills with the ability to analyze requirements and implement efficient solutions using logical thinking and programming fundamentals.
+
+</p>
+                </div>
+
+        <div class="interactable p-8 bg-dark-secondary rounded-xl shadow-lg hover:shadow-accent/20 transition-all duration-300 group border border-transparent hover:border-accent/50 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-14 h-14 bg-dark-primary rounded-lg flex items-center justify-center mb-6 group-hover:bg-accent transition-colors duration-300">
+                        <i data-lucide="shield-check" class="w-8 h-8 text-accent group-hover:text-dark-primary transition-colors duration-300"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Continuous Learning</h4>
+                    <p class="text-text-muted text-sm leading-relaxed">Actively learning new technologies and improving development skills through projects, courses, and hands-on practice.
+
+</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Stack/Skills Section -->
+        <section id="stack" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row gap-12 items-start">
+                <!-- Left: Description -->
+                <div class="w-full lg:w-1/2 space-y-6" data-aos="fade-right">
+                    <span class="text-accent font-semibold tracking-widest text-sm uppercase">MY ARSENAL</span>
+                    <h3 class="text-3xl font-bold">Tech Stack & Tools</h3>
+                    <p class="text-text-muted leading-relaxed">
+                        I am a Full Stack Python Developer with hands-on experience in building web applications using Python, Django, HTML, CSS, and JavaScript. I am continuously improving my skills by working on projects, internships, and learning modern development tools.
+
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 pt-4">
+                        <div class="p-4 bg-dark-secondary rounded-lg text-center border border-white/5">
+                            <span class="block text-3xl font-bold text-accent">10+</span>
+                            <span class="text-sm text-text-muted">Projects Built</span>
+                        </div>
+                        <div class="p-4 bg-dark-secondary rounded-lg text-center border border-white/5">
+                            <span class="block text-3xl font-bold text-accent">3+</span>
+                            <span class="text-sm text-text-muted">Internships / Trainings</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Skill Bars -->
+                <div class="w-full lg:w-1/2 space-y-8" data-aos="fade-left">
+                    <!-- Skill Items -->
+                    <div class="group">
+                        <div class="flex justify-between mb-2 text-sm font-medium">
+                            <span class="flex items-center"><i data-lucide="file-code" class="w-4 h-4 mr-2 text-accent"></i> Frontend (HTML, CSS, JavaScript,
+React)</span>
+                            <span class="text-accent">70%</span>
+                        </div>
+                        <div class="w-full bg-dark-secondary rounded-full h-2">
+                            <div class="bg-accent h-2 rounded-full transition-all duration-1000 w-0 group-hover:w-[95%]" style="width: 70%"></div>
+                        </div>
+                    </div>
+
+                    <div class="group">
+                        <div class="flex justify-between mb-2 text-sm font-medium">
+                            <span class="flex items-center"><i data-lucide="server" class="w-4 h-4 mr-2 text-accent"></i> Backend (Python, Django)
+</span>
+                            <span class="text-accent">75%</span>
+                        </div>
+                        <div class="w-full bg-dark-secondary rounded-full h-2">
+                            <div class="bg-accent h-2 rounded-full transition-all duration-1000 w-0 group-hover:w-[90%]" style="width: 75%"></div>
+                        </div>
+                    </div>
+
+                    <div class="group">
+                        <div class="flex justify-between mb-2 text-sm font-medium">
+                            <span class="flex items-center"><i data-lucide="database" class="w-4 h-4 mr-2 text-accent"></i> Database (MySQL, SQLite)
+</span>
+                            <span class="text-accent">80%</span>
+                        </div>
+                        <div class="w-full bg-dark-secondary rounded-full h-2">
+                            <div class="bg-accent h-2 rounded-full transition-all duration-1000 w-0 group-hover:w-[85%]" style="width: 80%"></div>
+                        </div>
+                    </div>
+
+                    <div class="group">
+                        <div class="flex justify-between mb-2 text-sm font-medium">
+                            <span class="flex items-center"><i data-lucide="container" class="w-4 h-4 mr-2 text-accent"></i> Tools & Deployment (Git, GitHub, Basics of Cloud)
+</span>
+                            <span class="text-accent">65%</span>
+                        </div>
+                        <div class="w-full bg-dark-secondary rounded-full h-2">
+                            <div class="bg-accent h-2 rounded-full transition-all duration-1000 w-0 group-hover:w-[75%]" style="width: 65%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Portfolio Section -->
+        <section id="portfolio" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-dark-secondary/20">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-accent font-semibold tracking-widest text-sm uppercase">PORTFOLIO</span>
+                <h3 class="text-3xl font-bold mt-2">Deployed Projects</h3>
+                <div class="w-16 h-1 bg-accent mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project 1 -->
+                <div class="interactable group relative overflow-hidden rounded-xl shadow-xl cursor-pointer bg-dark-secondary" data-aos="fade-up" data-aos-delay="0"><a href="https://github.com/shivaprasad703/Youtube-clone">
+                    <img src="YouTube clone.png" alt="E-Commerce" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-700 opacity-60 group-hover:opacity-40">
+                    <div class="absolute inset-0 flex flex-col justify-end p-6 bg-gradient-to-t from-dark-primary via-dark-primary/80 to-transparent">
+                        <h4 class="text-xl font-bold text-white mb-1">YouTube Clone
+
+</h4>
+                        <p class="text-text-muted text-sm mb-3">A frontend-based YouTube clone application that replicates core features such as video listing, search, and responsive UI using modern web technologies.
+
+</p>
+                        <div class="flex gap-2">
+                             <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20">HTML  </span>
+                             <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20">CSS  </span>
+                            <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20">JavaScript  </span>
+                            <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20">react  </span>
+                            <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20">API </span>
+                            
+                        </div></a>
+                    </div>
+                    <div class="absolute top-4 right-4 bg-dark-primary/80 backdrop-blur rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i data-lucide="external-link" class="w-5 h-5 text-accent"></i>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="interactable group relative overflow-hidden rounded-xl shadow-xl cursor-pointer bg-dark-secondary" data-aos="fade-up" data-aos-delay="100">
+                    <a href="https://github.com/shivaprasad703/news-feed-app">
+                    <img src="news feed.png" alt="SaaS" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-700 opacity-60 group-hover:opacity-40">
+                    <div class="absolute inset-0 flex flex-col justify-end p-6 bg-gradient-to-t from-dark-primary via-dark-primary/80 to-transparent">
+                        <h4 class="text-xl font-bold text-white mb-1">News Feed Application
+</h4>
+                        <p class="text-text-muted text-sm mb-3">A web application that displays real-time news articles fetched from public APIs with category-based filtering and clean UI.
+</p>
+                        <div class="flex gap-2">
+                             <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20">JavaScript </span>
+                             <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20">API </span>
+                             <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20">HTML  </span>
+                             <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20">CSS </span>
+                        </div>
+                    </div></a>
+                    <div class="absolute top-4 right-4 bg-dark-primary/80 backdrop-blur rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i data-lucide="external-link" class="w-5 h-5 text-accent"></i>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="interactable group relative overflow-hidden rounded-xl shadow-xl cursor-pointer bg-dark-secondary" data-aos="fade-up" data-aos-delay="200">
+                    <a href="https://github.com/shivaprasad703/Rain-Alert-Safety-App">
+                    <img src="rain alert and weather safety application.png" alt="Social App" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-700 opacity-60 group-hover:opacity-40">
+                    <div class="absolute inset-0 flex flex-col justify-end p-6 bg-gradient-to-t from-dark-primary via-dark-primary/80 to-transparent">
+                        <h4 class="text-xl font-bold text-white mb-1">Rain Alert Safety Application
+</h4>
+                        <p class="text-text-muted text-sm mb-3">An application designed to provide rain alerts and safety notifications using weather API data to help users stay informed.
+</p>
+                        <div class="flex gap-2">
+                             <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20">JavaScript </span>
+                             <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20"> Weather API </span>
+                             <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20"> HTML  </span>
+                             <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20"> CSS </span>
+                        </div>
+                    </div></a>
+                    <div class="absolute top-4 right-4 bg-dark-primary/80 backdrop-blur rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i data-lucide="github" class="w-5 h-5 text-accent"></i>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="interactable group relative overflow-hidden rounded-xl shadow-xl cursor-pointer bg-dark-secondary" data-aos="fade-up" data-aos-delay="300">
+                    <a href="https://github.com/shivaprasad703/online-learning-app2">
+                    <img src="online learning platform web application.png" alt="Chat App" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-700 opacity-60 group-hover:opacity-40">
+                    <div class="absolute inset-0 flex flex-col justify-end p-6 bg-gradient-to-t from-dark-primary via-dark-primary/80 to-transparent">
+                        <h4 class="text-xl font-bold text-white mb-1">Online Learning Platform
+</h4>
+                        <p class="text-text-muted text-sm mb-3">A web-based learning platform that showcases courses, learning modules, and user-friendly navigation for students.
+
+</p>
+                         <div class="flex gap-2">
+                             <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20">HTML </span>
+                             <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20">CSS </span>
+                             <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20">JavaScript </span>
+                             <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20">SQL </span>
+                             <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20">Python </span>
+                             <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20">Django </span>
+                        </div>
+                    </div></a>
+                    <div class="absolute top-4 right-4 bg-dark-primary/80 backdrop-blur rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i data-lucide="external-link" class="w-5 h-5 text-accent"></i>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="interactable group relative overflow-hidden rounded-xl shadow-xl cursor-pointer bg-dark-secondary" data-aos="fade-up" data-aos-delay="400">
+                    <a href="https://github.com/shivaprasad703/currency-converter">
+                    <img src="currency converter web application.png" alt="Task Manager" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-700 opacity-60 group-hover:opacity-40">
+                    <div class="absolute inset-0 flex flex-col justify-end p-6 bg-gradient-to-t from-dark-primary via-dark-primary/80 to-transparent">
+                        <h4 class="text-xl font-bold text-white mb-1">Currency Converter
+</h4>
+                        <p class="text-text-muted text-sm mb-3">A simple currency converter application that converts values between different currencies using real-time exchange rate APIs.
+</p>
+                         <div class="flex gap-2">
+                             <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20">JavaScript </span>
+                             <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20">API </span>
+                             <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20">HTML  </span>
+                             <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20">CSS  </span>
+                        </div>
+                    </div></a>
+                    <div class="absolute top-4 right-4 bg-dark-primary/80 backdrop-blur rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i data-lucide="external-link" class="w-5 h-5 text-accent"></i>
+                    </div>
+                </div>
+
+
+
+                <div class="interactable group relative overflow-hidden rounded-xl shadow-xl cursor-pointer bg-dark-secondary" data-aos="fade-up" data-aos-delay="400"><a href="https://github.com/shivaprasad703/AI-Resume-Builder-main">
+                    <img src="AI-powered resume builder web application.png" alt="Task Manager" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-700 opacity-60 group-hover:opacity-40">
+                    <div class="absolute inset-0 flex flex-col justify-end p-6 bg-gradient-to-t from-dark-primary via-dark-primary/80 to-transparent">
+                        <h4 class="text-xl font-bold text-white mb-1">AI Resume Builder
+
+</h4>
+                        <p class="text-text-muted text-sm mb-3">An AI-powered resume builder that helps users generate professional resumes using structured inputs and automation.
+
+</p>
+                         <div class="flex gap-2">
+                             <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20">Python  </span>
+                             <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20">Django  </span>
+                             <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20">AI Basics  </span>
+                             
+                        </div>
+                    </div></a>
+                    <div class="absolute top-4 right-4 bg-dark-primary/80 backdrop-blur rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i data-lucide="external-link" class="w-5 h-5 text-accent"></i>
+                    </div>
+                </div>
+
+
+                <!-- Project 6 -->
+                <div class="interactable group relative overflow-hidden rounded-xl shadow-xl cursor-pointer bg-dark-secondary" data-aos="fade-up" data-aos-delay="500">
+                    <a href="https://portfolio-gallery-stodio.netlify.app/">
+                    <img src="portfolio gallery website.png" alt="Code Editor" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-700 opacity-60 group-hover:opacity-40">
+                    <div class="absolute inset-0 flex flex-col justify-end p-6 bg-gradient-to-t from-dark-primary via-dark-primary/80 to-transparent">
+                        <h4 class="text-xl font-bold text-white mb-1">Portfolio Gallery Website
+</h4>
+                        <p class="text-text-muted text-sm mb-3">A responsive portfolio gallery website designed to showcase projects and personal work in a clean and modern layout.
+</p>
+                         <div class="flex gap-2">
+                             <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20">HTML </span>
+                             <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20">CSS </span>
+                             <span class="text-[10px] bg-accent/20 text-accent px-2 py-1 rounded border border-accent/20">JavaScript </span>
+                        </div>
+                    </div></a>
+                    <div class="absolute top-4 right-4 bg-dark-primary/80 backdrop-blur rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i data-lucide="github" class="w-5 h-5 text-accent"></i>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="https://github.com/shivaprasad703?tab=repositories" class="interactable inline-block px-8 py-3 border border-accent text-accent rounded-full hover:bg-accent hover:text-dark-primary transition duration-300 uppercase tracking-widest text-sm font-semibold">
+                    <i data-lucide="github" class="inline w-4 h-4 mr-2 mb-1"></i> View Github
+                </a>
+            </div>
+        </section>
+
+        <!-- 6. Blog Section -->
+        <section id="blog" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-accent font-semibold tracking-widest text-sm uppercase">CERTIFICATIONS</span>
+                <h3 class="text-3xl font-bold mt-2">My Certifications</h3>
+                <div class="w-16 h-1 bg-accent mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Blog 1 -->
+                <article class="bg-dark-secondary rounded-xl overflow-hidden shadow-lg group hover:shadow-2xl transition duration-300 border border-white/5 hover:border-accent/30" data-aos="fade-up" data-aos-delay="0">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="Web Development Essentials.jpg" alt="Blog 1" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                        <div class="absolute top-4 left-4 bg-accent text-dark-primary text-xs font-bold px-3 py-1 rounded-full">IT Vedant  </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-text-muted text-xs mb-2 flex items-center"><i data-lucide="calendar" class="w-3 h-3 mr-1"></i> 2025</div>
+                        <h4 class="text-xl font-bold mb-3 group-hover:text-accent transition duration-300">Web Development Essentials
+</h4>
+                        <p class="text-text-muted text-sm mb-4 line-clamp-2">Covers the fundamentals of web development including HTML structure, CSS styling, responsive layouts, and basic JavaScript for interactivity.
+</p>
+                        <a href="https://drive.google.com/file/d/1XAtTtwp0B1FCGvqYUiq-gSmjsuedr-3J/view?usp=sharing" class="interactable inline-flex items-center text-accent text-sm font-semibold hover:underline">Certificate<i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i></a>
+                    </div>
+                </article>
+
+                <!-- Blog 2 -->
+                <article class="bg-dark-secondary rounded-xl overflow-hidden shadow-lg group hover:shadow-2xl transition duration-300 border border-white/5 hover:border-accent/30" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="Mastering Python.jpg" alt="Blog 2" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                        <div class="absolute top-4 left-4 bg-white text-dark-primary text-xs font-bold px-3 py-1 rounded-full">IT Vedant</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-text-muted text-xs mb-2 flex items-center"><i data-lucide="calendar" class="w-3 h-3 mr-1"></i> 2025</div>
+                        <h4 class="text-xl font-bold mb-3 group-hover:text-accent transition duration-300">Mastering Python
+</h4>
+                        <p class="text-text-muted text-sm mb-4 line-clamp-2">Focused on Python programming concepts such as variables, control structures, functions, data structures, and problem-solving techniques.
+</p>
+                        <a href="https://drive.google.com/file/d/1a4xIvCqv0-mgb_aLfPhHqgVfoLjcEl17/view?usp=sharing" class="interactable inline-flex items-center text-accent text-sm font-semibold hover:underline">Certificate<i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i></a>
+                    </div>
+                </article>
+
+                <!-- Blog 3 -->
+                <article class="bg-dark-secondary rounded-xl overflow-hidden shadow-lg group hover:shadow-2xl transition duration-300 border border-white/5 hover:border-accent/30" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="React Essentials.jpg" alt="Blog 3" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                        <div class="absolute top-4 left-4 bg-accent text-dark-primary text-xs font-bold px-3 py-1 rounded-full">IT Vedant</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-text-muted text-xs mb-2 flex items-center"><i data-lucide="calendar" class="w-3 h-3 mr-1"></i> 2025</div>
+                        <h4 class="text-xl font-bold mb-3 group-hover:text-accent transition duration-300">React Essentials
+</h4>
+                        <p class="text-text-muted text-sm mb-4 line-clamp-2">Introduces React fundamentals including components, props, state management, and building reusable user interface elements.
+</p>
+                        <a href="https://drive.google.com/file/d/1BPSt1XIHkT4LvDr1JQprrLUjBILs76o2/view?usp=sharing" class="interactable inline-flex items-center text-accent text-sm font-semibold hover:underline">Certificate<i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i></a>
+                    </div>
+                </article>
+
+                <article class="bg-dark-secondary rounded-xl overflow-hidden shadow-lg group hover:shadow-2xl transition duration-300 border border-white/5 hover:border-accent/30" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="JavaScript Essentials.jpg" alt="Blog 2" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                        <div class="absolute top-4 left-4 bg-white text-dark-primary text-xs font-bold px-3 py-1 rounded-full">IT Vedant</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-text-muted text-xs mb-2 flex items-center"><i data-lucide="calendar" class="w-3 h-3 mr-1"></i> 2025</div>
+                        <h4 class="text-xl font-bold mb-3 group-hover:text-accent transition duration-300">JavaScript Essentials
+
+</h4>
+                        <p class="text-text-muted text-sm mb-4 line-clamp-2">Covers core JavaScript concepts such as variables, functions, DOM manipulation, events, and basic API usage.
+
+</p>
+                        <a href="https://drive.google.com/file/d/12_EoukGCw03GtOPkXdNm2f0fEPyjJHyI/view?usp=sharing" class="interactable inline-flex items-center text-accent text-sm font-semibold hover:underline">Certificate<i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i></a>
+                    </div>
+                </article>
+
+
+                <article class="bg-dark-secondary rounded-xl overflow-hidden shadow-lg group hover:shadow-2xl transition duration-300 border border-white/5 hover:border-accent/30" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="SQL Deep Dive.jpg" alt="Blog 2" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                        <div class="absolute top-4 left-4 bg-white text-dark-primary text-xs font-bold px-3 py-1 rounded-full">IT Vedant</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-text-muted text-xs mb-2 flex items-center"><i data-lucide="calendar" class="w-3 h-3 mr-1"></i> 2025</div>
+                        <h4 class="text-xl font-bold mb-3 group-hover:text-accent transition duration-300">SQL Deep Dive
+
+</h4>
+                        <p class="text-text-muted text-sm mb-4 line-clamp-2">Focused on database fundamentals including writing SQL queries, joins, constraints, and managing relational data efficiently.
+
+</p>
+                        <a href="https://drive.google.com/file/d/1rc-Yg6jfMPHyoXntXezFPCQDJ4-Vqv36/view?usp=sharing" class="interactable inline-flex items-center text-accent text-sm font-semibold hover:underline">Certificate<i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i></a>
+                    </div>
+                </article>
+
+
+                <article class="bg-dark-secondary rounded-xl overflow-hidden shadow-lg group hover:shadow-2xl transition duration-300 border border-white/5 hover:border-accent/30" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="Machine Learning Internship.jpg" alt="Blog 2" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                        <div class="absolute top-4 left-4 bg-white text-dark-primary text-xs font-bold px-3 py-1 rounded-full">Verzeo
+</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-text-muted text-xs mb-2 flex items-center"><i data-lucide="calendar" class="w-3 h-3 mr-1"></i> May 2022 – June 2022
+</div>
+                        <h4 class="text-xl font-bold mb-3 group-hover:text-accent transition duration-300">Machine Learning Internship (Python)
+
+
+</h4>
+                        <p class="text-text-muted text-sm mb-4 line-clamp-2">Completed a Machine Learning internship using Python, gaining hands-on experience in data preprocessing, basic model development, and understanding real-world machine learning workflows.
+
+
+</p>
+                        <a href="Machine Learning Internship.jpg" class="interactable inline-flex items-center text-accent text-sm font-semibold hover:underline">Certificate<i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i></a>
+                    </div>
+                </article>
+
+
+
+                <article class="bg-dark-secondary rounded-xl overflow-hidden shadow-lg group hover:shadow-2xl transition duration-300 border border-white/5 hover:border-accent/30" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="Machine Learning Internship.jpg" alt="Blog 2" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                        <div class="absolute top-4 left-4 bg-white text-dark-primary text-xs font-bold px-3 py-1 rounded-full">Verzeo
+</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-text-muted text-xs mb-2 flex items-center"><i data-lucide="calendar" class="w-3 h-3 mr-1"></i> May 2022 – June 2022
+</div>
+                        <h4 class="text-xl font-bold mb-3 group-hover:text-accent transition duration-300">Machine Learning Internship (Python)
+
+
+</h4>
+                        <p class="text-text-muted text-sm mb-4 line-clamp-2">Completed a Machine Learning internship using Python, gaining hands-on experience in data preprocessing, basic model development, and understanding real-world machine learning workflows.
+
+
+</p>
+                        <a href="https://drive.google.com/file/d/1KwnVwrqxnDahp7281IwlatZLP8B_Ln8x/view?usp=sharing" class="interactable inline-flex items-center text-accent text-sm font-semibold hover:underline">Certificate<i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 7. Contact Section -->
+        <section id="contact" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-dark-secondary/20">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-accent font-semibold tracking-widest text-sm uppercase">CONTACT</span>
+                <h3 class="text-3xl font-bold mt-2">Get in Touch</h3>
+                <div class="w-16 h-1 bg-accent mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="space-y-8" data-aos="fade-right">
+                    <h4 class="text-2xl font-bold">Let’s connect and build something together
+</h4>
+                    <p class="text-text-muted">I’m currently looking for entry-level or internship opportunities in software development.
+Feel free to reach out if you’d like to connect or discuss opportunities.
+</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-dark-secondary p-3 rounded-lg"><i data-lucide="map-pin" class="w-6 h-6 text-accent"></i></div>
+                            <div>
+                                <p class="font-semibold text-white">Location</p>
+                                <p class="text-text-muted text-sm">India (Remote / Open to Relocation)
+</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-dark-secondary p-3 rounded-lg"><i data-lucide="mail" class="w-6 h-6 text-accent"></i></div>
+                            <div>
+                                <p class="font-semibold text-white">Email</p>
+                                <p class="text-accent hover:underline cursor-pointer interactable">shivaprasad.polapelly@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-dark-secondary p-3 rounded-lg"><i data-lucide="phone" class="w-6 h-6 text-accent"></i></div>
+                            <div>
+                                <p class="font-semibold text-white">Phone</p>
+                                <p class="text-text-muted text-sm">+917036404367</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-8 text-center bg-dark-secondary/50 border-t border-white/5">
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="https://github.com/shivaprasad703?tab=repositories" class="interactable text-text-muted hover:text-accent transition"><i data-lucide="github" class="w-5 h-5"></i></a>
+                <a href="www.linkedin.com/in/polapally-shivaprasa" class="interactable text-text-muted hover:text-accent transition"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                <a href="https://x.com/shivaprasa63711" class="interactable text-text-muted hover:text-accent transition"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+            </div>
+            <p class="text-sm text-text-muted">&copy; © 2025 Polapally Shiva Prasad. Built with 
+ <span class="text-accent">HTML, CSS</span> & <span class="text-accent">JavaScript</span>.</p>
+        </footer>
+
+    </main>
+
+    <!-- Load AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // 1. Initialize Lucide Icons
+        lucide.createIcons();
+
+        // 2. Initialize AOS (Animate On Scroll)
+        AOS.init({
+            once: true, // Animation happens only once while scrolling down
+            offset: 100, // Offset (in px) from the original trigger point
+            duration: 800, // Duration of animation
+            easing: 'ease-out-cubic',
+        });
+
+        // 3. Custom Cursor Logic
+        const cursorDot = document.getElementById("cursor-dot");
+        const cursorOutline = document.getElementById("cursor-outline");
+
+        // Move cursor with mouse
+        window.addEventListener("mousemove", function(e) {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            // Dot follows instantly
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+
+            // Outline follows with slight delay/animation (handled by CSS transition)
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        // Hover Effect on interactive elements
+        // We select all links, buttons, and elements with class 'interactable'
+        const interactables = document.querySelectorAll("a, button, input, textarea, select, .interactable");
+
+        interactables.forEach(el => {
+            el.addEventListener("mouseenter", () => {
+                document.body.classList.add("hovering");
+            });
+            el.addEventListener("mouseleave", () => {
+                document.body.classList.remove("hovering");
+            });
+        });
+
+
+        // 4. Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.setAttribute('data-lucide', 'menu');
+            } else {
+                menuIcon.setAttribute('data-lucide', 'x');
+            }
+            lucide.createIcons();
+        }
+
+        function closeMenu() {
+            mobileMenu.classList.add('hidden');
+            menuIcon.setAttribute('data-lucide', 'menu');
+            lucide.createIcons();
+        }
+
+        if (mobileMenuButton) {
+            mobileMenuButton.addEventListener('click', toggleMenu);
+        }
+
+        // Smooth Scroll handling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                if (window.innerWidth < 1024) closeMenu();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
